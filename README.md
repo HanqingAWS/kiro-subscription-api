@@ -8,7 +8,7 @@
 - **简单安全**：公网 Regional REST API，用 **API Key（请求头 `x-api-key`）+ 来源 IP 白名单** 控制访问。资源策略对白名单以外的 IP 显式拒绝，并有限流和每日配额；需要更强认证时，可以打开 `requireSigV4`，再叠加 IAM 签名。没有 `0.0.0.0/0` 入站规则。
 - **部署**：CDK（TypeScript）。Lambda 部署到指定的已有 VPC 和子网，不会新建 VPC。
 
-**实测生效时间**（测试环境）：开通接口约 1 秒返回；员工加入方案组后约 20 秒，Kiro 侧就出现订阅（Kiro 文档写的是最长 24 小时）。删除接口约 1 秒返回，Kiro 控制台里的记录异步更新。详见 `docs/design.md` 第 5 节。
+**生效时间**（测试环境实测）：开通接口约 1 秒返回。员工加入方案组后，Kiro 侧出现订阅的时间不固定：测试中从约 20 秒到 30 分钟以上都出现过，Kiro 文档写的是最长 24 小时。删除接口约 1 秒返回，Kiro 控制台里的记录异步更新。详见 `docs/design.md` 第 5 节。
 
 ## 目录
 
@@ -17,6 +17,7 @@
 | `lambda/app/` | Lambda 代码（Python 3.14，无第三方依赖） |
 | `lib/`、`bin/` | CDK Stack 和配置校验 |
 | `config/example.json` | 配置模板 |
+| `docs/deployment-guide.md` | **部署手册**：客户需要手工完成的控制台步骤（建组、在 Kiro 绑定方案、开启邮件验证码），以及部署和上线验证 |
 | `docs/api-guide.md` | **接口说明与 curl 演示命令**（每个接口的必选/可选参数、响应、错误码） |
 | `docs/design.md` | 设计文档（接口规范、安全设计、实测数据、运维） |
 | `scripts/setup_groups.py` | 检查或创建方案组 |
@@ -25,6 +26,8 @@
 | `tests/e2e/run_e2e.py` | 端到端测试（会在真实 IdC 中创建并删除测试用户） |
 
 ## 部署步骤
+
+> 完整步骤见 **`docs/deployment-guide.md`**。注意：方案组必须在 Kiro 控制台绑定到方案，否则开通接口返回 201，但 Kiro 里不会有订阅。
 
 1. **准备 IAM Identity Center**
     1. 创建方案组，组名写进配置文件。可以用 `python3 scripts/setup_groups.py config/prod.json --apply` 批量创建。
