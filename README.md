@@ -17,6 +17,7 @@
 | `lambda/app/` | Lambda 代码（Python 3.14，无第三方依赖） |
 | `lib/`、`bin/` | CDK Stack 和配置校验 |
 | `config/example.json` | 配置模板 |
+| `docs/api-guide.md` | **接口说明与 curl 演示命令**（每个接口的必选/可选参数、响应、错误码） |
 | `docs/design.md` | 设计文档（接口规范、安全设计、实测数据、运维） |
 | `scripts/setup_groups.py` | 检查或创建方案组 |
 | `scripts/call_api.py` | Python 调用示例 |
@@ -44,7 +45,7 @@
 
 ## 接口
 
-基础地址取自部署输出 `UsersEndpoint`，例如 `https://xxxx.execute-api.us-east-1.amazonaws.com/v1/users`。每个请求都要带请求头 `x-api-key`。
+完整参数说明和演示命令见 `docs/api-guide.md`。基础地址取自部署输出 `UsersEndpoint`，例如 `https://xxxx.execute-api.us-east-1.amazonaws.com/v1/users`。每个请求都要带请求头 `x-api-key`。
 
 | 方法 | 用途 | 参数 |
 |---|---|---|
