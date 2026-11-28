@@ -10,6 +10,15 @@
 
 **生效时间**（测试环境实测）：开通接口约 1 秒返回。员工加入方案组后，Kiro 侧出现订阅的时间不固定：测试中从约 20 秒到 30 分钟以上都出现过，Kiro 文档写的是最长 24 小时。删除接口约 1 秒返回，Kiro 控制台里的记录异步更新。详见 `docs/design.md` 第 5 节。
 
+## 架构
+
+![总体架构](docs/architecture.svg)
+
+- **入口**：客户后端（飞书审批）通过 HTTPS 调用 API Gateway。请求依次经过三道门禁：来源 IP 白名单、API Key、限流和每日配额；可选再叠加 SigV4 签名。
+- **处理**：Lambda 部署在客户已有 VPC 的私有子网里，经 NAT 或 VPC Endpoint 调用 IAM Identity Center（identitystore）的公开 API，负责创建或删除用户、把用户加入或移出方案组。
+- **生效**：每个方案组在 Kiro 控制台一次性绑定到订阅档位或 Credit Sharing，员工加入组就获得对应方案（见 `docs/deployment-guide.md` 第 2 步）。
+- **审计与登录**：审计日志写入 CloudWatch Logs。员工首次登录时，Identity Center 会发送邮件验证码，员工用它设置密码。
+
 ## 目录
 
 | 路径 | 说明 |
