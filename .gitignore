@@ -1,0 +1,21 @@
+# 依赖与构建产物
+node_modules/
+cdk.out/
+.venv/
+__pycache__/
+*.pyc
+*.js
+*.d.ts
+
+# 本地 / 内部文件（含测试账号、IP、内部工具），不提交
+config/*.json
+!config/example.json
+cdk.context.json
+report/
+test-tools/
+deliverables/
+TASK.md
+tests/e2e/results/
+*.pem
+.env
+.env.*

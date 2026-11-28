@@ -1,0 +1,26 @@
+{
+  "name": "kiro-subscription-api",
+  "version": "1.0.0",
+  "description": "kiro-subscription-api：飞书审批后自动开通 / 回收 Kiro 账号（API Gateway + Lambda + IAM Identity Center 组映射）",
+  "license": "Apache-2.0",
+  "private": true,
+  "bin": {
+    "kiro-subscription-api": "bin/app.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "synth": "cdk synth",
+    "test:unit": "cd tests/unit && python3 -m unittest discover -s . -p 'test_*.py'"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "aws-cdk": "2.1149.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.6.3"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.278.0",
+    "cdk-nag": "^2.37.0",
+    "constructs": "^10.4.2"
+  }
+}

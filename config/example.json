@@ -1,0 +1,38 @@
+{
+  "$comment": "客户环境配置模板：复制为 config/prod.json 后按实际值修改，部署：npx cdk deploy -c config=prod。默认认证 = API Key + 来源 IP 白名单；需要 IAM 签名时把 requireSigV4 设为 true，并填写 invokePrincipalArns。",
+  "stackName": "KiroSubscriptionApi",
+  "account": "123456789012",
+  "region": "us-east-1",
+  "vpcId": "vpc-0123456789abcdef0",
+  "subnetIds": [
+    "subnet-0123456789abcdef0",
+    "subnet-0fedcba9876543210"
+  ],
+  "idcRegion": "us-east-1",
+  "identityStoreId": "d-1234567890",
+  "portalUrl": "https://your-alias.awsapps.com/start",
+  "requireSigV4": false,
+  "allowedSourceCidrs": [
+    "203.0.113.10/32"
+  ],
+  "planGroups": {
+    "PRO": "kiro-pro",
+    "PRO_PLUS": "kiro-pro-plus",
+    "PRO_MAX": "kiro-pro-max",
+    "POWER": "kiro-power",
+    "CREDIT_SHARING": "kiro-credit-sharing"
+  },
+  "protectedGroups": [
+    "kiro-admins"
+  ],
+  "logRetentionDays": 365,
+  "throttle": {
+    "rateLimit": 5,
+    "burstLimit": 10
+  },
+  "dailyQuota": 2000,
+  "apiAccessLogs": false,
+  "tags": {
+    "project": "kiro-subscription-api"
+  }
+}
